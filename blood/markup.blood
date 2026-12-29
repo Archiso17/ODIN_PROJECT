@@ -5,7 +5,7 @@ priv fn push_header(mut b: std.bytes.Bytes) {
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="#top" aria-label="Bikash Kunwar, home">
-      <span class="brand__mark">BK</span>
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="354 297.48 316 450.54" focusable="false"><path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z" /></svg></span>
       <span class="brand__text">bikash<span class="brand__slash">/</span>kunwar</span>
     </a>
     <nav class="nav__links" aria-label="Sections">
