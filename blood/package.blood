@@ -1,0 +1,6 @@
+Package {
+    name: "portfolio"
+    version: "0.1.0"
+    entry: "portfolio.render"
+    ffi: Ffi { symbols: ["render"] }
+}

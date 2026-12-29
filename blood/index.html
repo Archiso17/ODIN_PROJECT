@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bikash Kunwar — Systems &amp; DevOps Engineer</title>
+<meta name="description" content="Bikash Kunwar — systems administrator and DevOps engineer in Kathmandu, Nepal. Windows Server and IIS fleets, Jenkins CI/CD, Linux application servers, PowerShell automation, and documentation for every fix." />
+<meta name="author" content="Bikash Kunwar" />
+<meta name="theme-color" content="#07090c" />
+<meta name="generator" content="Blood (WebAssembly)" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Bikash Kunwar — Systems &amp; DevOps Engineer" />
+<meta property="og:description" content="I keep infrastructure boringly reliable: Windows Server and IIS estates, Jenkins pipelines, Linux application servers, and notes for everything." />
+<meta property="og:url" content="https://kunwarbikash.com.np/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://kunwarbikash.com.np/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Bikash Kunwar",
+  "jobTitle": "Systems & DevOps Engineer",
+  "url": "https://kunwarbikash.com.np/",
+  "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
+  "knowsAbout": ["Windows Server", "IIS", "SQL Server", "Linux", "Jenkins", "GitLab", "Docker", "PowerShell", "Python"],
+  "sameAs": ["https://github.com/Archiso17", "https://archiso17.github.io/knowledge-base/"]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%232ee6a8' text-anchor='middle'%3EBK%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .boot { min-height: 100vh; display: grid; place-items: center; align-content: center; gap: .6rem; padding: 2rem; text-align: center; font-family: var(--mono); font-size: .9rem; color: var(--muted); }
+  .boot strong { color: var(--text); font-family: var(--font); font-size: 1.05rem; }
+  .boot--error { color: #ff9b9b; }
+</style>
+<noscript><style>.boot { display: none; }</style></noscript>
+</head>
+<body id="top">
+<div id="app"><div class="boot" role="status">Booting WebAssembly…</div></div>
+<noscript><div class="boot boot--error" role="alert">This portfolio is rendered by WebAssembly. Enable JavaScript to view it.</div></noscript>
+<script>
+(async function () {
+  const app = document.getElementById('app');
+  try {
+    if (!('WebAssembly' in window)) throw new Error('This browser does not support WebAssembly.');
+    const response = await fetch('portfolio.wasm');
+    if (!response.ok) throw new Error('portfolio.wasm: HTTP ' + response.status);
+    const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), {});
+    const wasm = instance.exports;
+    if (wasm.__wasm_call_ctors) wasm.__wasm_call_ctors();
+
+    let cap = 65536;
+    let ptr = wasm.blood_alloc(cap, 16) >>> 0;
+    if (!ptr) throw new Error('could not allocate WebAssembly memory');
+    let len = wasm.render(ptr, cap);
+    while (len < 0 && cap < 4 * 1024 * 1024) {
+      wasm.blood_free(ptr, cap);
+      cap *= 2;
+      ptr = wasm.blood_alloc(cap, 16) >>> 0;
+      if (!ptr) throw new Error('could not allocate WebAssembly memory');
+      len = wasm.render(ptr, cap);
+    }
+    if (len <= 0) throw new Error('Blood render() failed (' + len + ')');
+
+    const html = new TextDecoder('utf-8').decode(new Uint8Array(wasm.memory.buffer, ptr, len));
+    wasm.blood_free(ptr, cap);
+    app.innerHTML = html;
+    document.documentElement.dataset.wasm = 'blood';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        }
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    }
+
+    const navLinks = [...document.querySelectorAll('.nav__links a')];
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const spy = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach((s) => spy.observe(s));
+    }
+  } catch (err) {
+    app.innerHTML = '<div class="boot boot--error" role="alert"><strong>This portfolio runs on WebAssembly, and the module did not start.</strong><span></span></div>';
+    app.querySelector('span').textContent = String((err && err.message) || err);
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>

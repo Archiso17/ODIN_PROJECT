@@ -1,0 +1,160 @@
+namespace portfolio
+
+pub struct NavItem {
+    href: str
+    label: str
+}
+
+pub struct Stat {
+    value: str
+    label: str
+}
+
+pub struct Skill {
+    title: str
+    icon: str
+    tags: Vec<str>
+    note: str
+}
+
+pub struct Project {
+    title: str
+    kicker: str
+    body: str
+    tags: Vec<str>
+    link_href: str = ""
+    link_label: str = ""
+}
+
+pub struct Step {
+    title: str
+    body: str
+}
+
+pub fn nav_items() -> Vec<NavItem> {
+    let v = Vec.with_capacity<NavItem>(6)
+    v.push(NavItem { href: "#about", label: "About" })
+    v.push(NavItem { href: "#skills", label: "Skills" })
+    v.push(NavItem { href: "#projects", label: "Projects" })
+    v.push(NavItem { href: "#practice", label: "Approach" })
+    v.push(NavItem { href: "#notes", label: "Notes" })
+    v.push(NavItem { href: "#contact", label: "Contact" })
+    v
+}
+
+pub fn stats() -> Vec<Stat> {
+    let v = Vec.with_capacity<Stat>(3)
+    v.push(Stat { value: "200+", label: "troubleshooting notes published publicly" })
+    v.push(Stat { value: "20+", label: "Windows / IIS servers I look after" })
+    v.push(Stat { value: "1 rule", label: "if it isn’t written down, it isn’t fixed" })
+    v
+}
+
+pub fn skills() -> Vec<Skill> {
+    let v = Vec.with_capacity<Skill>(6)
+    v.push(Skill {
+        title: "Systems &amp; servers"
+        icon: r"<rect x='3' y='3.5' width='18' height='7' rx='2'/><rect x='3' y='13.5' width='18' height='7' rx='2'/><path d='M7 7h.01M7 17h.01'/>"
+        tags: ["Windows Server", "IIS", "SQL Server", "Linux (Ubuntu)", "WildFly / JBoss", "Active Directory", "Local accounts", "RDP"]
+        note: "Sites, app pools, bindings, permissions, services, and the Event Viewer rabbit holes that follow."
+    })
+    v.push(Skill {
+        title: "CI/CD &amp; automation"
+        icon: r"<path d='M20.5 12a8.5 8.5 0 1 1-2.6-6.1'/><path d='M20.5 4.5V10h-5.5'/>"
+        tags: ["Jenkins", "Groovy pipelines", "GitLab", "Git", "FTP / Web Deploy", "PowerShell", "Scheduled tasks"]
+        note: "Declarative and scripted pipelines, multi-target releases, and build steps that fail loudly instead of silently."
+    })
+    v.push(Skill {
+        title: "Containers &amp; virtualisation"
+        icon: r"<path d='M12 3 3 8l9 5 9-5-9-5Z'/><path d='m3 13 9 5 9-5'/>"
+        tags: ["Docker", "Docker Hub", "WSL 2", "VM provisioning", "Snapshots &amp; backups"]
+        note: "Repeatable local environments, image builds, and restores that have been tested rather than assumed."
+    })
+    v.push(Skill {
+        title: "Code &amp; data"
+        icon: r"<path d='m9 8-4 4 4 4'/><path d='m15 8 4 4-4 4'/>"
+        tags: ["PowerShell", "Python", "Bash", "SQL", "HTML / CSS / JS", "Markdown"]
+        note: "Automation scripts, small internal tools, query tuning, and documentation that renders properly."
+    })
+    v.push(Skill {
+        title: "Networking"
+        icon: r"<circle cx='12' cy='5' r='2.2'/><circle cx='5' cy='18' r='2.2'/><circle cx='19' cy='18' r='2.2'/><path d='M12 7.2v4.3M10.2 12.6 6.4 16.2M13.8 12.6l3.8 3.6'/>"
+        tags: ["Switches", "VLANs", "IGMP / multicast", "Firewall rules", "DNS", "Packet-level triage"]
+        note: "Enough packet captures and switch counters to tell an application bug from a network one."
+    })
+    v.push(Skill {
+        title: "Security &amp; hygiene"
+        icon: r"<rect x='4' y='10.5' width='16' height='10' rx='2.2'/><path d='M8 10.5V7.8a4 4 0 0 1 8 0v2.7'/><path d='M12 15v2'/>"
+        tags: ["Least privilege", "Patch management", "Log access", "Secret handling", "Hardening"]
+        note: "Read-only accounts instead of shared passwords, and secrets that never end up in a commit."
+    })
+    v
+}
+
+pub fn projects() -> Vec<Project> {
+    let v = Vec.with_capacity<Project>(6)
+    v.push(Project {
+        title: "Multi-target deployment pipeline"
+        kicker: "Jenkins · Groovy · PowerShell · IIS"
+        body: "A single Jenkins pipeline that builds an enterprise .NET application and ships it to a fleet of IIS servers over FTP and Web Deploy. Parameterised targets, pre-flight checks, per-server status reporting, and a rollback path that doesn’t involve panic."
+        tags: ["Jenkins", "Groovy", "Web Deploy", "PowerShell"]
+    })
+    v.push(Project {
+        title: "IIS fleet standardisation"
+        kicker: "Windows Server · IIS · access control"
+        body: "Rolled out a consistent operating model across 20+ standalone IIS servers: read-only log-viewer accounts for audit access, a repeatable patch routine, and Event Viewer / IIS log access without a single shared password floating around."
+        tags: ["Windows Server", "IIS", "AuthN", "Patching"]
+    })
+    v.push(Project {
+        title: "Public troubleshooting knowledge base"
+        kicker: "MkDocs · Markdown · GitHub Pages"
+        body: "200+ notes harvested from real incidents and sanitised of anything confidential, then published as a searchable static site with navigation, dark mode and full-text search. The build and deploy run themselves."
+        tags: ["MkDocs", "Python", "GitHub Actions"]
+        link_href: "https://archiso17.github.io/knowledge-base/"
+        link_label: "Browse the notes"
+    })
+    v.push(Project {
+        title: "WildFly multicast diagnosis"
+        kicker: "Linux · JBoss/WildFly · networking"
+        body: "Traced application servers that would randomly stall their logging, and narrowed it to multicast traffic and IGMP behaviour on the switch rather than the app itself. A case study in measuring before rebuilding."
+        tags: ["WildFly", "IGMP", "tcpdump", "Linux"]
+    })
+    v.push(Project {
+        title: "Pyffuf"
+        kicker: "Python · security tooling"
+        body: "A small Python wrapper around <code>ffuf</code> that turns ad-hoc web fuzzing into repeatable runs with sane defaults and consistent output. Open source, deliberately unambitious, useful every time."
+        tags: ["Python", "CLI", "ffuf"]
+        link_href: "https://github.com/Archiso17/Pyffuf"
+        link_label: "View on GitHub"
+    })
+    v.push(Project {
+        title: "User management console"
+        kicker: "HTML · JavaScript · CRUD"
+        body: "A compact admin console for managing user and role records — create, edit, search, and audit-friendly listings. Built to practise clean state handling in plain front-end code, without a framework doing the thinking."
+        tags: ["JavaScript", "HTML/CSS", "REST"]
+        link_href: "https://github.com/Archiso17/User_Management_Console"
+        link_label: "View on GitHub"
+    })
+    v
+}
+
+pub fn steps() -> Vec<Step> {
+    let v = Vec.with_capacity<Step>(4)
+    v.push(Step {
+        title: "Measure before rebuilding"
+        body: "Read the logs, capture the traffic, check the counter. The root cause is usually one layer below where the ticket landed."
+    })
+    v.push(Step {
+        title: "Automate the second time"
+        body: "Do it once by hand to understand it, then script it so nobody has to remember the sequence again — including me."
+    })
+    v.push(Step {
+        title: "Least privilege by default"
+        body: "Read-only where read-only will do. Named accounts instead of shared ones. Secrets out of repositories and out of chat."
+    })
+    v.push(Step {
+        title: "Write it down, then publish it"
+        body: "Every fix becomes a note. If a colleague can follow it without asking me, the incident is genuinely closed."
+    })
+    v
+}

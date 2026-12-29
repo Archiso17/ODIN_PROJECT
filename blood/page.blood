@@ -1,0 +1,79 @@
+namespace portfolio
+
+priv fn build_page() -> std.bytes.Bytes {
+    let b = std.bytes.Bytes.with_capacity(32768)
+    b.push_str("<!-- Rendered inside WebAssembly by Blood. Source: blood/ on the blood-wasm branch. -->\n")
+    b.push_str("<a class=\"skip\" href=\"#main\">Skip to content</a>\n")
+    push_header(mut b)
+    b.push_str("\n<main id=\"main\">\n")
+    push_hero(mut b)
+    push_about(mut b)
+    push_skills(mut b)
+    push_projects(mut b)
+    push_practice(mut b)
+    push_notes(mut b)
+    push_contact(mut b)
+    push_footer(mut b)
+    b
+}
+
+@export("render")
+pub fn render(mut out: [u8]) -> i32 {
+    let doc = build_page()
+    let src = doc.view_of()
+    let need = src.len()
+    if need > out.len() {
+        return -1
+    }
+    for i in 0..need {
+        out[i] = src[i]
+    }
+    need.to_i32()
+}
+
+test "renders every section of the portfolio" {
+    let doc = build_page()
+    let html = doc.to_str() ?? ""
+    assert html.contains("Bikash<br />Kunwar")
+    assert html.contains("id=\"about\"")
+    assert html.contains("id=\"skills\"")
+    assert html.contains("id=\"projects\"")
+    assert html.contains("id=\"practice\"")
+    assert html.contains("id=\"notes\"")
+    assert html.contains("id=\"contact\"")
+    assert html.contains("bikash@kathmandu")
+    assert html.contains("Hand") == false
+    assert html.contains("written in Blood")
+}
+
+test "renders every skill and project card" {
+    let doc = build_page()
+    let html = doc.to_str() ?? ""
+    let skill_items = skills()
+    for s in skill_items {
+        assert html.contains(s.title)
+        assert html.contains(s.note)
+    }
+    let project_items = projects()
+    for p in project_items {
+        assert html.contains(p.title)
+        assert html.contains(p.body)
+    }
+    assert html.contains("https://github.com/Archiso17/Pyffuf")
+    assert html.contains("https://archiso17.github.io/knowledge-base/")
+    assert html.contains("https://github.com/Archiso17/User_Management_Console")
+}
+
+test "render fills a caller buffer and refuses one that is too small" {
+    let small: Vec<u8> = Vec.filled(16, 0)
+    assert render(mut small.slice_mut(0, 16)) == -1
+
+    let big: Vec<u8> = Vec.filled(65536, 0)
+    let n = render(mut big.slice_mut(0, 65536))
+    let expected = build_page().len()
+    assert n == expected.to_i32()
+    assert n > 15000
+    let view = big.view_of()
+    assert view[0] == '<'
+    assert view[1] == '!'
+}

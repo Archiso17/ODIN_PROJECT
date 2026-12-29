@@ -30,3 +30,7 @@ Or just open `index.html` in a browser.
 ## Deploy
 
 Push to `main`. GitHub Pages publishes the repository root.
+
+## WebAssembly edition (Blood)
+
+The `blood-wasm` branch adds `blood/` — the same portfolio rendered inside WebAssembly, written in Blood 0.0.22. The wasm module generates the page markup and the static shell mounts it. Live at <https://kunwarbikash-blood.vercel.app/>; details in [`blood/README.md`](blood/README.md).
