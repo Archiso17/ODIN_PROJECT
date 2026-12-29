@@ -19,7 +19,7 @@ This folder is the WebAssembly edition of Bikash Kunwar's portfolio. Every secti
 
 The loader calls `render(ptr, cap)` with a buffer from `blood_alloc`. The wasm builds the full body HTML there and returns the byte count, or `-1` when the buffer is too small (the loader doubles it and retries). JavaScript decodes the UTF-8 bytes and sets `#app.innerHTML`.
 
-The footer note is the only copy change from the main site — it says the page was rendered by WebAssembly in Blood.
+The terminal card and footer note are the only copy changes from the main site: the terminal ends with the `blood build` command that made this page, and the footer says it was rendered by WebAssembly in Blood.
 
 ## Build and test
 

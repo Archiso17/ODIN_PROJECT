@@ -68,6 +68,9 @@ priv fn push_hero(mut b: std.bytes.Bytes) {
 <span class="t-out">linux  wildfly  docker  wsl</span>
 <span class="t-out">jenkins  gitlab  powershell  python</span>
 
+<span class="t-prompt">bikash@kathmandu</span><span class="t-dim">:</span><span class="t-path">~/work</span><span class="t-dim">$</span> blood build --target wasm32-unknown-unknown --emit cdylib
+<span class="t-out">ok: built portfolio -&gt; portfolio.wasm  ·  this page</span>
+
 <span class="t-prompt">bikash@kathmandu</span><span class="t-dim">:</span><span class="t-path">~/work</span><span class="t-dim">$</span> <span class="t-cursor"></span></pre>
       </div>
     </div>

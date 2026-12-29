@@ -44,6 +44,8 @@ test "renders every section of the portfolio" {
     assert html.contains("bikash@kathmandu")
     assert html.contains("Hand") == false
     assert html.contains("written in Blood")
+    assert html.contains("blood build --target wasm32-unknown-unknown --emit cdylib")
+    assert html.contains("ok: built portfolio -&gt; portfolio.wasm")
 }
 
 test "renders every skill and project card" {
