@@ -2,11 +2,22 @@ namespace portfolio
 
 priv fn push_header(mut b: std.bytes.Bytes) {
     b.push_str("""
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <div class="ticker__group">
+      <span>B+ · Rh: WASM</span><i></i><span>Written in Blood</span><i></i><span>Compiled to WebAssembly</span><i></i><span>55 KB</span><i></i><span>Zero imports</span><i></i><span>No framework</span><i></i>
+    </div>
+    <div class="ticker__group">
+      <span>B+ · Rh: WASM</span><i></i><span>Written in Blood</span><i></i><span>Compiled to WebAssembly</span><i></i><span>55 KB</span><i></i><span>Zero imports</span><i></i><span>No framework</span><i></i>
+    </div>
+  </div>
+</div>
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="#top" aria-label="Bikash Kunwar, home">
       <span class="brand__mark" aria-hidden="true"><svg viewBox="354 297.48 316 450.54" focusable="false"><path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z" /></svg></span>
       <span class="brand__text">bikash<span class="brand__slash">/</span>kunwar</span>
+      <span class="brand__type">B+</span>
     </a>
     <nav class="nav__links" aria-label="Sections">
 """)
@@ -20,7 +31,7 @@ priv fn push_header(mut b: std.bytes.Bytes) {
     }
     b.push_str("""
     </nav>
-    <a class="btn btn--sm btn--ghost" href="https://github.com/Archiso17" target="_blank" rel="noopener">
+    <a class="btn btn--ghost btn--sm" href="https://github.com/Archiso17" target="_blank" rel="noopener">
       GitHub <span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -33,45 +44,52 @@ priv fn push_hero(mut b: std.bytes.Bytes) {
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Systems &amp; DevOps · Kathmandu, Nepal</p>
-        <h1 class="hero__title">Bikash<br />Kunwar</h1>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Systems &amp; DevOps · Kathmandu</p>
+        <h1 class="hero__title"><span class="hero__first">Bikash</span><span class="hero__last">Kunwar</span></h1>
         <p class="hero__lead">
-          I keep infrastructure boringly reliable. Windows Server and IIS estates,
-          Linux application servers, and the CI/CD pipelines that ship to them —
-          mostly PowerShell, a lot of patience, and a note for every fix.
+          Systems &amp; DevOps engineer in Kathmandu. I keep <strong>Windows, Linux</strong> and the pipelines between them boringly reliable.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#projects">See the work</a>
+          <a class="btn btn--primary" href="#projects">See the work <span aria-hidden="true">↓</span></a>
           <a class="btn btn--ghost" href="https://archiso17.github.io/knowledge-base/" target="_blank" rel="noopener">
-            Read my notes <span aria-hidden="true">↗</span>
+            200+ notes <span aria-hidden="true">↗</span>
           </a>
         </div>
         <ul class="hero__meta">
-          <li><span class="mono">UTC+5:45</span> Asia/Kathmandu</li>
-          <li><span class="mono">open to</span> infrastructure &amp; platform work</li>
+          <li><span class="mono">UTC+5:45</span> Kathmandu, Nepal</li>
+          <li><span class="mono">Status</span> open to infrastructure work</li>
         </ul>
       </div>
 
-      <div class="terminal" aria-hidden="true">
-        <div class="terminal__bar">
-          <span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span>
-          <span class="terminal__title">bikash@kathmandu — ~/work</span>
+      <div class="specimen" aria-hidden="true">
+        <div class="orbit">
+          <svg class="orbit__spin" viewBox="0 0 120 120" focusable="false">
+            <defs><path id="orbit-path" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" /></defs>
+            <text><textPath href="#orbit-path">WRITTEN IN BLOOD · COMPILED TO WASM · </textPath></text>
+            <path class="orbit__drop" d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z" transform="translate(1.1 8.4) scale(0.115)" />
+          </svg>
         </div>
-        <pre class="terminal__body"><span class="t-prompt">bikash@kathmandu</span><span class="t-dim">:</span><span class="t-path">~/work</span><span class="t-dim">$</span> whoami
-<span class="t-out">sysadmin &amp; devops engineer</span>
-
-<span class="t-prompt">bikash@kathmandu</span><span class="t-dim">:</span><span class="t-path">~/work</span><span class="t-dim">$</span> ls
-<span class="t-dir">infrastructure/</span>  <span class="t-dir">automation/</span>  <span class="t-dir">pipelines/</span>  <span class="t-dir">notes/</span>
-
-<span class="t-prompt">bikash@kathmandu</span><span class="t-dim">:</span><span class="t-path">~/work</span><span class="t-dim">$</span> cat stack.txt
-<span class="t-out">windows-server  iis  sql-server</span>
-<span class="t-out">linux  wildfly  docker  wsl</span>
-<span class="t-out">jenkins  gitlab  powershell  python</span>
-
-<span class="t-prompt">bikash@kathmandu</span><span class="t-dim">:</span><span class="t-path">~/work</span><span class="t-dim">$</span> blood build --target wasm32-unknown-unknown --emit cdylib
-<span class="t-out">ok: built portfolio -&gt; portfolio.wasm  ·  this page</span>
-
-<span class="t-prompt">bikash@kathmandu</span><span class="t-dim">:</span><span class="t-path">~/work</span><span class="t-dim">$</span> <span class="t-cursor"></span></pre>
+        <div class="specimen__top">
+          <span>SPECIMEN / 001</span>
+          <span class="specimen__live"><i></i>COMPILED</span>
+        </div>
+        <div class="specimen__main">
+          <div class="specimen__type">B<span>+</span></div>
+          <dl class="specimen__meta">
+            <div><dt>Rh</dt><dd>WASM</dd></div>
+            <div><dt>Build</dt><dd>Blood 0.0.22</dd></div>
+            <div><dt>Size</dt><dd>55 KB</dd></div>
+            <div><dt>Target</dt><dd>wasm32</dd></div>
+          </dl>
+        </div>
+        <svg class="ekg" viewBox="0 0 420 64" preserveAspectRatio="none" focusable="false">
+          <path class="ekg__base" d="M0 32 H58 L66 32 L72 22 L80 50 L88 6 L96 46 L104 32 H184 L192 32 L198 26 L206 42 L214 32 H300 L308 32 L314 22 L322 48 L330 10 L338 42 L346 32 H420" />
+          <path class="ekg__pulse" pathLength="100" d="M0 32 H58 L66 32 L72 22 L80 50 L88 6 L96 46 L104 32 H184 L192 32 L198 26 L206 42 L214 32 H300 L308 32 L314 22 L322 48 L330 10 L338 42 L346 32 H420" />
+        </svg>
+        <div class="specimen__cmd">
+          <p><span class="p">$</span> blood build --target wasm32</p>
+          <p><span class="ok">→</span> portfolio.wasm <em>· 55 KB · rendered in your browser</em></p>
+        </div>
       </div>
     </div>
 
@@ -80,7 +98,7 @@ priv fn push_hero(mut b: std.bytes.Bytes) {
 """)
     let items = stats()
     for s in items {
-        b.push_str("        <div class=\"stat\">\n          <dt>")
+        b.push_str("        <div class=\"stat reveal\">\n          <dt>")
         b.push_str(s.value)
         b.push_str("</dt>\n          <dd>")
         b.push_str(s.label)
@@ -99,35 +117,23 @@ priv fn push_about(mut b: std.bytes.Bytes) {
     <div class="wrap section__grid">
       <div class="section__aside reveal">
         <p class="eyebrow">01 — About</p>
-        <h2>Infrastructure that stays up, and stays explained.</h2>
+        <h2>Calm infrastructure, written down</h2>
 
         <div class="now">
           <p class="now__label">Right now</p>
           <ul>
-            <li>Running a Windows Server / IIS estate and its patch cycle</li>
-            <li>Building Jenkins pipelines that deploy to multi-server targets</li>
-            <li>Turning incidents into public notes — 200+ and counting</li>
+            <li>20+ IIS servers — patched and documented</li>
+            <li>Jenkins pipelines for multi-target deploys</li>
+            <li>200+ public notes from real incidents</li>
           </ul>
         </div>
       </div>
       <div class="section__body reveal">
         <p class="lede">
-          I’m a systems administrator and DevOps engineer based in Kathmandu. My days are
-          spent on Windows Server fleets — IIS sites, app pools, bindings, SQL Server,
-          patching — alongside Linux VMs running Java application servers, and the Jenkins
-          pipelines that deploy to all of it.
+          I keep <mark>Windows Server, IIS and Linux</mark> fleets boringly reliable — and I write
+          down every fix so the next person doesn’t have to guess.
         </p>
-        <p>
-          Most of my work is unglamorous and that’s the point: making deployments repeatable,
-          access least-privilege, and failures diagnosable at 2 a.m. I like scripts that do
-          one thing properly, logs that are actually readable, and a runbook that a colleague
-          can follow without calling me.
-        </p>
-        <p>
-          Outside of tickets I write. Every incident I work through becomes a note — the
-          symptom, the wrong turns, the fix — and a couple of hundred of those live in a
-          public, searchable knowledge base.
-        </p>
+        <p>Least-privilege access, pipelines that ship, and runbooks that work at 2 a.m.</p>
         <ul class="chips">
           <li>Windows Server</li><li>IIS</li><li>SQL Server</li><li>Linux</li>
           <li>Jenkins</li><li>GitLab</li><li>Docker</li><li>PowerShell</li><li>Python</li>
@@ -140,24 +146,19 @@ priv fn push_about(mut b: std.bytes.Bytes) {
 
 priv fn push_skills(mut b: std.bytes.Bytes) {
     b.push_str("""
-  <section class="section section--alt" id="skills">
+  <section class="section" id="skills">
     <div class="wrap">
       <div class="section__head reveal">
         <p class="eyebrow">02 — Skills</p>
-        <h2>What I actually work with</h2>
-        <p class="section__sub">Grouped the way the job is grouped, not the way a résumé is padded.</p>
+        <h2>What I work with</h2>
+        <p class="section__sub">Grouped like the job, not like a résumé.</p>
       </div>
 
-      <div class="cards cards--skills">
+      <ul class="panel">
 """)
     let items = skills()
     for s in items {
-        b.push_str("""
-        <article class="card reveal">
-          <h3><span class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" >
-""")
-        b.push_str(s.icon)
-        b.push_str("</svg></span> ")
+        b.push_str("        <li class=\"panel__row reveal\">\n          <h3>")
         b.push_str(s.title)
         b.push_str("</h3>\n          <ul class=\"tags\">\n")
         for t in s.tags {
@@ -165,12 +166,10 @@ priv fn push_skills(mut b: std.bytes.Bytes) {
             b.push_str(t)
             b.push_str("</li>\n")
         }
-        b.push_str("          </ul>\n          <p class=\"card__note\">")
-        b.push_str(s.note)
-        b.push_str("</p>\n        </article>\n")
+        b.push_str("          </ul>\n        </li>\n")
     }
     b.push_str("""
-      </div>
+      </ul>
     </div>
   </section>
 """)
@@ -182,19 +181,19 @@ priv fn push_projects(mut b: std.bytes.Bytes) {
     <div class="wrap">
       <div class="section__head reveal">
         <p class="eyebrow">03 — Projects</p>
-        <h2>Work I can talk about</h2>
-        <p class="section__sub">Described generically on purpose — the interesting parts are the engineering, not the employer.</p>
+        <h2>Selected work</h2>
+        <p class="section__sub">The engineering is the interesting part — not the employer.</p>
       </div>
 
-      <div class="cards cards--projects">
+      <div class="cases">
 """)
     let items = projects()
     for p in items {
-        b.push_str("        <article class=\"card card--project reveal\">\n          <header>\n            <h3>")
-        b.push_str(p.title)
-        b.push_str("</h3>\n            <p class=\"card__kicker\">")
+        b.push_str("        <article class=\"case reveal\">\n          <div class=\"case__top\">\n            <span class=\"case__no\" aria-hidden=\"true\"></span>\n            <span class=\"case__kicker\">")
         b.push_str(p.kicker)
-        b.push_str("</p>\n          </header>\n          <p>")
+        b.push_str("</span>\n          </div>\n          <h3>")
+        b.push_str(p.title)
+        b.push_str("</h3>\n          <p>")
         b.push_str(p.body)
         b.push_str("</p>\n          <ul class=\"tags tags--sm\">")
         for t in p.tags {
@@ -204,7 +203,7 @@ priv fn push_projects(mut b: std.bytes.Bytes) {
         }
         b.push_str("</ul>\n")
         if p.link_href.len() > 0 {
-            b.push_str("          <p class=\"card__link\"><a href=\"")
+            b.push_str("          <p class=\"case__link\"><a href=\"")
             b.push_str(p.link_href)
             b.push_str("\" target=\"_blank\" rel=\"noopener\">")
             b.push_str(p.link_label)
@@ -221,20 +220,17 @@ priv fn push_projects(mut b: std.bytes.Bytes) {
 
 priv fn push_practice(mut b: std.bytes.Bytes) {
     b.push_str("""
-  <section class="section section--alt" id="practice">
-    <div class="wrap section__grid">
-      <div class="section__aside reveal">
+  <section class="section" id="practice">
+    <div class="wrap">
+      <div class="section__head reveal">
         <p class="eyebrow">04 — Approach</p>
-        <h2>How I like to work</h2>
-        <p class="section__sub">
-          Four habits that have saved me more time than any tool.
-        </p>
+        <h2>How I work</h2>
       </div>
-      <ol class="steps reveal">
+      <ol class="steps">
 """)
     let items = steps()
     for step in items {
-        b.push_str("\n        <li>\n          <h3>")
+        b.push_str("\n        <li class=\"reveal\">\n          <h3>")
         b.push_str(step.title)
         b.push_str("</h3>\n          <p>")
         b.push_str(step.body)
@@ -250,15 +246,13 @@ priv fn push_notes(mut b: std.bytes.Bytes) {
       <div class="callout reveal">
         <div>
           <p class="eyebrow">05 — Notes</p>
-          <h2>Two hundred notes, no secrets</h2>
+          <h2>200+ notes. No secrets.</h2>
           <p class="section__sub">
-            Jenkins failures, IIS and SQL Server oddities, Linux service mysteries, PowerShell
-            one-liners — written up as I hit them, cleaned of anything confidential, and published
-            for anyone who lands on the same error at midnight.
+            Real fixes from real incidents — cleaned up and made public.
           </p>
         </div>
-        <a class="btn btn--primary" href="https://archiso17.github.io/knowledge-base/" target="_blank" rel="noopener">
-          Open the knowledge base <span aria-hidden="true">↗</span>
+        <a class="btn btn--paper" href="https://archiso17.github.io/knowledge-base/" target="_blank" rel="noopener">
+          Open the notes <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -268,15 +262,12 @@ priv fn push_notes(mut b: std.bytes.Bytes) {
 
 priv fn push_contact(mut b: std.bytes.Bytes) {
     b.push_str("""
-  <section class="section section--alt" id="contact">
+  <section class="section" id="contact">
     <div class="wrap section__grid">
       <div class="section__aside reveal">
         <p class="eyebrow">06 — Contact</p>
         <h2>Let’s talk infrastructure</h2>
-        <p class="section__sub">
-          Happy to compare notes on Windows automation, Jenkins pipelines, or a problem you’re
-          stuck on. GitHub is the fastest way to reach me.
-        </p>
+        <p class="section__sub">GitHub is fastest.</p>
       </div>
       <div class="reveal">
         <ul class="links">
@@ -288,7 +279,7 @@ priv fn push_contact(mut b: std.bytes.Bytes) {
           </li>
           <li>
             <a href="https://archiso17.github.io/knowledge-base/" target="_blank" rel="noopener">
-              <span class="links__label">Knowledge base</span>
+              <span class="links__label">Notes</span>
               <span class="links__value">archiso17.github.io/knowledge-base <span aria-hidden="true">↗</span></span>
             </a>
           </li>
@@ -317,8 +308,9 @@ priv fn push_footer(mut b: std.bytes.Bytes) {
 
 <footer class="footer">
   <div class="wrap footer__inner">
+    <span class="footer__mark" aria-hidden="true"><svg viewBox="354 297.48 316 450.54" focusable="false"><path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z" /></svg></span>
     <p>© <span id="year">2026</span> Bikash Kunwar</p>
-    <p class="footer__note">Rendered in your browser by a WebAssembly module written in Blood. No framework, no tracking.</p>
+    <p class="footer__note">Rendered by WebAssembly · written in Blood</p>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>

@@ -34,18 +34,22 @@ pub fn render(mut out: [u8]) -> i32 {
 test "renders every section of the portfolio" {
     let doc = build_page()
     let html = doc.to_str() ?? ""
-    assert html.contains("Bikash<br />Kunwar")
+    assert html.contains("Bikash")
+    assert html.contains("Kunwar")
     assert html.contains("id=\"about\"")
     assert html.contains("id=\"skills\"")
     assert html.contains("id=\"projects\"")
     assert html.contains("id=\"practice\"")
     assert html.contains("id=\"notes\"")
     assert html.contains("id=\"contact\"")
-    assert html.contains("bikash@kathmandu")
+    assert html.contains("SPECIMEN / 001")
+    assert html.contains("Blood 0.0.22")
+    assert html.contains("55 KB")
     assert html.contains("Hand") == false
     assert html.contains("written in Blood")
-    assert html.contains("blood build --target wasm32-unknown-unknown --emit cdylib")
-    assert html.contains("ok: built portfolio -&gt; portfolio.wasm")
+    assert html.contains("blood build --target wasm32")
+    assert html.contains("portfolio.wasm")
+    assert html.contains("WRITTEN IN BLOOD")
 }
 
 test "renders every skill and project card" {
@@ -54,7 +58,9 @@ test "renders every skill and project card" {
     let skill_items = skills()
     for s in skill_items {
         assert html.contains(s.title)
-        assert html.contains(s.note)
+        for t in s.tags {
+            assert html.contains(t)
+        }
     }
     let project_items = projects()
     for p in project_items {

@@ -6,11 +6,12 @@
 <title>Bikash Kunwar — Systems &amp; DevOps Engineer</title>
 <meta name="description" content="Bikash Kunwar — systems administrator and DevOps engineer in Kathmandu, Nepal. Windows Server and IIS fleets, Jenkins CI/CD, Linux application servers, PowerShell automation, and documentation for every fix." />
 <meta name="author" content="Bikash Kunwar" />
-<meta name="theme-color" content="#090909" />
+<meta name="theme-color" content="#f2ede4" />
+<meta name="color-scheme" content="light" />
 <meta name="generator" content="Blood (WebAssembly)" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Bikash Kunwar — Systems &amp; DevOps Engineer" />
-<meta property="og:description" content="I keep infrastructure boringly reliable: Windows Server and IIS estates, Jenkins pipelines, Linux application servers, and notes for everything." />
+<meta property="og:description" content="Systems &amp; DevOps engineer in Kathmandu. Windows, Linux and the pipelines between them — rendered in WebAssembly by Blood." />
 <meta property="og:url" content="https://kunwarbikash.com.np/" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://kunwarbikash.com.np/" />
@@ -26,23 +27,126 @@
   "sameAs": ["https://github.com/Archiso17", "https://archiso17.github.io/knowledge-base/"]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='356 292 312 312'%3E%3Crect x='356' y='292' width='312' height='312' rx='64' fill='%23090909'/%3E%3Cpath fill='%23ff4258' d='M494.75 307.36A20 20 0 0 1 529.25 307.36L648.24 510A158 158 0 1 1 375.76 510Z'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='356 292 312 312'%3E%3Crect x='356' y='292' width='312' height='312' rx='64' fill='%23d6112f'/%3E%3Cpath fill='%23fbf7ef' d='M494.75 307.36A20 20 0 0 1 529.25 307.36L648.24 510A158 158 0 1 1 375.76 510Z'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 <style>
-  html { background: #090909; color-scheme: dark; }
-  .boot { min-height: 100vh; display: grid; place-items: center; align-content: center; gap: .6rem; padding: 2rem; text-align: center; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: #75726c; }
-  .boot strong { color: #efede7; font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: 1.4rem; letter-spacing: .02em; text-transform: none; }
-  .boot--error { color: #ff8f9d; text-transform: none; letter-spacing: 0; }
+  html { background: #f2ede4; color-scheme: light; }
+  .boot { min-height: 100vh; display: grid; place-items: center; align-content: center; gap: .6rem; padding: 2rem; text-align: center; font-family: "Space Mono", ui-monospace, monospace; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: #7c6d6b; }
+  .boot strong { color: #d6112f; font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; text-transform: none; }
+  .boot--error { color: #a80b24; text-transform: none; letter-spacing: 0; }
 </style>
 <noscript><style>.boot { display: none; }</style></noscript>
 </head>
 <body id="top">
+<canvas id="blood-field" aria-hidden="true"></canvas>
 <div id="app"><div class="boot" role="status">Booting WebAssembly…</div></div>
 <noscript><div class="boot boot--error" role="alert">This portfolio is rendered by WebAssembly. Enable JavaScript to view it.</div></noscript>
 <script>
+(function bloodField() {
+  const canvas = document.getElementById('blood-field');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, cells = [], raf = 0;
+  const pointer = { x: -9999, y: -9999 };
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(10, Math.min(24, Math.round((w * h) / 56000)));
+    cells = Array.from({ length: n }, () => ({
+      x: rand(-60, w + 60),
+      y: rand(-60, h + 60),
+      r: rand(18, 46),
+      rot: rand(0, Math.PI * 2),
+      vr: rand(-0.0014, 0.0014),
+      vx: rand(-0.12, -0.04),
+      vy: rand(-0.04, 0.04),
+      a: rand(0.10, 0.24),
+      squash: rand(0.55, 0.78)
+    }));
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const c of cells) {
+      if (!reduce) {
+        const dx = c.x - pointer.x, dy = c.y - pointer.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 170 && d > 0.1) {
+          const push = (1 - d / 170) * 1.5;
+          c.x += (dx / d) * push;
+          c.y += (dy / d) * push;
+        }
+        c.x += c.vx;
+        c.y += c.vy;
+        if (c.x < -70) c.x = w + 70;
+        if (c.y < -70) c.y = h + 70;
+        else if (c.y > h + 70) c.y = -70;
+      }
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot + t * c.vr);
+      const rx = c.r, ry = c.r * c.squash;
+      const g = ctx.createRadialGradient(0, 0, rx * 0.12, 0, 0, rx);
+      g.addColorStop(0, 'rgba(214, 17, 47, 0.03)');
+      g.addColorStop(0.55, 'rgba(214, 17, 47, 0.11)');
+      g.addColorStop(0.84, 'rgba(214, 17, 47, 0.30)');
+      g.addColorStop(1, 'rgba(168, 11, 36, 0.05)');
+      ctx.globalAlpha = c.a;
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = c.a * 0.6;
+      ctx.strokeStyle = 'rgba(168, 11, 36, 0.5)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx * 0.92, ry * 0.92, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function frame(t) {
+    draw(t || 0);
+    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+  }, { passive: true });
+  window.addEventListener('pointerleave', () => {
+    pointer.x = -9999;
+    pointer.y = -9999;
+  });
+
+  resize();
+  frame(0);
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(raf);
+    resize();
+    frame(performance.now());
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (reduce) return;
+    cancelAnimationFrame(raf);
+    if (!document.hidden) raf = requestAnimationFrame(frame);
+  });
+})();
+
 (async function () {
   const app = document.getElementById('app');
   try {
